@@ -1,65 +1,67 @@
+English | [中文](README.zh-CN.md)
+
 # common-ground
 
-一个 Claude Code skill：动手之前，先和你把脑子里的那张图对齐。
+A Claude Code skill: before building anything, align with you on the picture in your head.
 
-名字取自沟通理论里的"共同基础"（common ground）：对话双方先建立共同的理解，再往下推进。
+The name comes from "common ground" in communication theory: the shared understanding two people build before a conversation can move forward.
 
-## 它解决什么问题
+## The problem it solves
 
-你对要做的东西心里有预期，但一开始往往说不全。模型很能干，常常直接按它自己的理解从头做到尾，做出来却和你想的不一样，推倒重来又很费时间。
+You have expectations about what you want built, but at the start you usually can't spell all of them out. The model is capable, so it often builds the whole thing end to end from its own reading of your request, and the result isn't what you had in mind. Starting over is expensive.
 
-装上 common-ground 后，Claude 在动手之前会先和你对齐：
+With common-ground installed, Claude aligns with you before it builds:
 
-- 只把关键设计拿出来让你定。其他的它自己定，但会说出来、附上理由，你可以否决。
-- 项目分块进行：审完一块就开工，做出来你就能看到，同时审下一块。
-- 界面先给粗糙的预览，够你判断方向就行。
-- 长内容写进文件，聊天里只留要点和要你定的问题。
-- 先看看有没有成熟的现成方案可以直接用或拿来改。
+- It brings only the key design decisions to you. It decides the rest itself, but says what it decided and why, so you can veto it.
+- Projects go block by block: once a block is reviewed it gets built and you can see it, while the next block is being reviewed.
+- For UI, it shows rough previews first, just enough for you to judge the direction.
+- Long content goes into files; the chat keeps only key points and the questions you need to decide.
+- It checks whether a mature existing solution can be used or adapted.
 
-说清楚了的小改动和修 bug 不会触发它。你说"直接做"，或者要离开、让它自己做，它就退出这套流程，按平常的方式干活。
+Small, clearly specified changes and bug fixes don't trigger it. If you say "just do it", or that you're leaving and want it to work on its own, it drops this process and works as usual.
 
-## 安装
+## Install
 
-把仓库里的 `common-ground` 文件夹复制到 `~/.claude/skills/`。
+The English version is in `en/common-ground` and the Chinese version in `zh/common-ground`. Both skills have the same name, so install only one by copying it into `~/.claude/skills/`.
 
-macOS / Linux：
+macOS / Linux:
 
 ```bash
 git clone https://github.com/shyfox-01/common-ground.git
-cp -r common-ground/common-ground ~/.claude/skills/
+cp -r common-ground/en/common-ground ~/.claude/skills/
 ```
 
-Windows（PowerShell）：
+Windows (PowerShell):
 
 ```powershell
 git clone https://github.com/shyfox-01/common-ground.git
-Copy-Item -Recurse common-ground\common-ground $HOME\.claude\skills\
+Copy-Item -Recurse common-ground\en\common-ground $HOME\.claude\skills\
 ```
 
-装好后，在做新功能、新项目、大改动，或者需求还不清楚时，它会自动触发；也可以输入 `/common-ground` 手动调用。
+Once installed, it triggers on its own when you start a new feature, a new project, a large change, or a request that is still unclear. You can also invoke it with `/common-ground`.
 
-## 写法上的取舍
+## Design choices
 
-- **只写核心意图，相信模型。** 不规定流程、格式和问法，只写"想要什么"和"要避免的坏情况"。早期版本写了 170 多行的具体规则，审查时反而查出 20 多处互相矛盾；精简到 40 多行后，问题少了很多。
-- **测出来的问题，写成"要避免的"，而不是加流程。** 例如"对方还没看过这块的设计，就动手做这块"。
+- **State the core intent and trust the model.** The skill doesn't prescribe a process, format or way of asking. It only says what is wanted and which bad outcomes to avoid. An early version had 170+ lines of specific rules, and a review found 20+ contradictions in it; cutting it down to about 40 lines removed most of them.
+- **Problems found in testing become "avoid" items, not new procedures.** For example: "Building a block before they've seen its design."
 
-## 测试
+## Testing
 
-测试方法和文件在 [`tests/`](tests/)：用 Claude Code 的无界面模式跑真实会话；需要回答问题时，由另一个模型扮演用户（它心里有一个隐藏的真实需求）；最后由一个独立的模型对照清单打分。
+The method and files are in [`tests/`](tests/) (written in Chinese). Real Claude Code sessions run in headless mode; when the skill asks questions, another model plays the user with a hidden "real" intent; a separate model then grades the transcripts against a checklist.
 
-2026 年 12 月，在 `claude-opus-5-5` 上的结果：
+Results for the Chinese version on `claude-opus-5-5`, December 2026:
 
-- 5 个场景（3 个应该触发，2 个不应该触发）：清单 15 项，14 项通过，1 项存疑。
-- 发现一处问题：用户还没看过某一块的设计，模型就动手做了。修改后重测，通过。
+- 5 scenarios (3 should trigger, 2 shouldn't): 14 of 15 checklist items passed, 1 unclear.
+- One problem was found (the model built a block the user hadn't seen a design for). After a fix, a rerun passed.
 
-已知局限：
+Known limitations:
 
-- 只在 Opus 5.5 上测过，没测 Sonnet 和 Haiku。
-- 无界面模式没有点选提问的工具，点选相关的行为没测到。
-- "边做边审""交给后台施工""最后汇总"这几步基本没测到。
-- 扮演用户的是模型，不是真人。
-- 目前只有中文版。
+- Tested only on Opus 5.5, not on Sonnet or Haiku.
+- Headless mode has no click-to-answer question tool, so that behavior wasn't tested.
+- Building while reviewing, handing blocks to background agents, and the final summary were barely exercised.
+- The user was played by a model, not a person.
+- The English version is a translation of the Chinese one and hasn't been tested separately.
 
-## 许可证
+## License
 
 [MIT](LICENSE)
