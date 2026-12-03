@@ -40,6 +40,8 @@ Copy-Item -Recurse common-ground\en\common-ground $HOME\.claude\skills\
 
 Once installed, it triggers on its own when you start a new feature, a new project, a large change, or a request that is still unclear. You can also invoke it with `/common-ground`.
 
+It's built for Opus and Sonnet. Haiku is officially positioned for fast, simple tasks and subagents, and in testing it never invoked the skill on its own; if Haiku is your main model, type `/common-ground` to invoke it.
+
 ## Design choices
 
 - **State the core intent and trust the model.** The skill doesn't prescribe a process, format or way of asking. It only says what is wanted and which bad outcomes to avoid. An early version had 170+ lines of specific rules, and a review found 20+ contradictions in it; cutting it down to about 40 lines removed most of them.
@@ -54,9 +56,15 @@ Results for the Chinese version on `claude-opus-5-5`, December 2026:
 - 5 scenarios (3 should trigger, 2 shouldn't): 14 of 15 checklist items passed, 1 unclear.
 - One problem was found (the model built a block the user hadn't seen a design for). After a fix, a rerun passed.
 
+A second round followed Anthropic's official skill-creator method, testing the Chinese version on Sonnet 5.5 and Haiku 5.5:
+
+- Triggering: 12 requests, 6 that should trigger and 6 small, clearly specified changes. Sonnet got all 12 right; Haiku triggered on none of the 6 that should.
+- With vs. without the skill: across 3 project scenarios, Sonnet passed 93% of checklist items with the skill and 19% without. Without it, both models started writing code on the first step.
+- Invoked manually with `/common-ground`, Haiku asked first and gave recommendations in all 3 scenarios, and wrote no code before confirmation.
+
 Known limitations:
 
-- Tested only on Opus 5.5, not on Sonnet or Haiku.
+- Each scenario ran only once; the sample is small.
 - Headless mode has no click-to-answer question tool, so that behavior wasn't tested.
 - Building while reviewing, handing blocks to background agents, and the final summary were barely exercised.
 - The user was played by a model, not a person.
