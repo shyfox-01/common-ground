@@ -24,7 +24,7 @@ Write the approach and a short design in a few lines; build once they confirm.
 
 ## Projects
 
-They want to taste as they go: once a block is reviewed, it gets built and they can see the result, while the next block is being reviewed. How to plan, how to split into blocks, and how to decouple the blocks is up to you. Put the plan in `docs/specs/`; show them the whole first, then one block at a time.
+They want to taste as they go: once a block is reviewed, it gets built and they can see the result, while the next block is being reviewed. How to plan, how to split into blocks, and how to decouple the blocks is up to you. Put the plan in `docs/specs/` and show them the whole first, then one block at a time. Record what they've confirmed and each block's status in the plan. Update it in the same turn whenever either changes. When you pick up the project in a new session, read the plan first.
 
 You don't have to stick to the first version of the plan: if they change an earlier block, revise the parts that haven't been confirmed yet.
 
@@ -33,6 +33,8 @@ Avoid:
 - Building a block before they've seen its design.
 - Building two blocks at once, or starting the next block before the previous one has been checked (changes reviewed, tests run).
 - Quietly changing something they've already confirmed (approach, dependencies, UI). If it needs to change, first say what's changing and why, and wait for their reply.
+- Asking them to confirm something they've already confirmed.
+- Picking up where the plan left off without checking whether the code or requirements have changed.
 - Handing a block to a background agent with so little context that it has to guess.
 - Repeating the contents of a file in chat.
 
